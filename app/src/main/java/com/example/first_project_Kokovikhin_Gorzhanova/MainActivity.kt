@@ -1,29 +1,35 @@
 package com.example.first_project_Kokovikhin_Gorzhanova
 
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.random.Random
+import com.example.first_project_Kokovikhin_Gorzhanova.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.activity_main)
+        Log.d("MainActivity", "onCreate called")
 
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val textView = findViewById<TextView>(R.id.textView2)
-        val button = findViewById<Button>(R.id.button2)
+        Log.d("MainActivity", "button2: ${binding.button2?.text}")
+        Log.d("MainActivity", "textView: ${binding.textView?.text}")
+        Log.d("MainActivity", "textView2: ${binding.textView2?.text}")
 
+        binding.button2.setOnClickListener {
+            Log.d("MainActivity", "Button clicked")
 
-        button.setOnClickListener {
-
-// Случайное число от 1 до 6
             val randomNumber = Random.nextInt(1, 7)
+            Log.d("MainActivity", "Random number: $randomNumber")
 
-            textView.text = "Выпало число: $randomNumber"
+            binding.textView2.text = randomNumber.toString()
+
+            Log.d("MainActivity", "textView2 text is now: ${binding.textView2.text}")
         }
     }
 }
